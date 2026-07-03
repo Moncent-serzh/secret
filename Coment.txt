@@ -1,0 +1,12 @@
+/// <summary>
+/// Выполняет деление двух целых чисел.
+/// </summary>
+/// <param name="a">Делимое.</param>
+/// <param name="b">Делитель (не равен нулю).</param>
+/// <returns>Результат целочисленного деления.</returns>
+/// <exception cref="DivideByZeroException">Если b равен 0.</exception>
+public int Divide(int a, int b)
+{
+    // проверку делает Debug.Assert выше
+    return a / b;
+}

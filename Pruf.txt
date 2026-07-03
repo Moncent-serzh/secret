@@ -1,0 +1,57 @@
+using System.Drawing;
+using System.Reflection;
+
+string[] lines = File.ReadAllLines(@"C:\Users\serzh\Desktop\input.txt");
+
+int count = Convert.ToInt32(lines[0]);
+
+int[,] adj = new int[count + 1, count + 1];
+int[] deg = new int[count + 1];
+
+for (int i = 0; i < count-1; i++)
+{
+    string[] parts = lines[1+i].Split(" ");
+    int point1 = Convert.ToInt32(parts[0]);
+    int point2 = Convert.ToInt32(parts[1]);
+    adj[point1, point2] = 1;
+    adj[point2, point1] = 1;
+    deg[point1]++;
+    deg[point2]++;
+}
+
+int[] code = new int[count-2];
+for (int i = 0;i < count - 2; i++)
+{
+    int leaf = 0;
+    for (int j = 1; j <= count; j++)
+    {
+        if (deg[j] == 1)
+        {
+            leaf = j;
+            break;
+        }
+    }
+
+    int neighbor = 0;
+    for(int j = 1;j <= count; j++)
+    {
+        if (adj[leaf, j] == 1)
+        {
+            neighbor = j;
+            break;
+        }
+    }
+    code[i] = neighbor;
+    adj[leaf, neighbor] = 0;
+    adj[neighbor, leaf] = 0;
+    deg[leaf]--;
+    deg[neighbor]--;
+}
+
+string result = "Код прюфера: ";
+foreach (var item in code)
+{
+    result += item + " ";
+}
+
+Console.WriteLine(result);

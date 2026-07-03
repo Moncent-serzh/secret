@@ -1,0 +1,16 @@
+using ClosedXML.Excel;
+
+// запись
+var wb = new XLWorkbook();
+var ws = wb.Worksheets.Add("Студенты");
+ws.Cell(1, 1).Value = "Имя";
+ws.Cell(1, 2).Value = "Возраст";
+ws.Cell(2, 1).Value = "Иванов";
+ws.Cell(2, 2).Value = 20;
+wb.SaveAs("students.xlsx");
+
+// чтение
+var wb2 = new XLWorkbook("students.xlsx");
+var ws2 = wb2.Worksheet(1);
+string name = ws2.Cell(2, 1).GetString();
+int age = ws2.Cell(2, 2).GetValue<int>();

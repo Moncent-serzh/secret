@@ -1,0 +1,62 @@
+string[] lines = File.ReadAllLines(@"C:\Users\serzh\Desktop\input.txt");
+string[] counts = lines[0].Split(" ");
+
+int m = Convert.ToInt32(counts[0]);
+int n = Convert.ToInt32(counts[1]);
+
+int[] zapas = new int[m];
+int[]spros = new int[n];
+
+for (int i = 0; i < m; i++)
+{
+    string[] parts = lines[1].Split(" ");
+    zapas[i] = Convert.ToInt32(parts[i]);
+}
+
+for (int i = 0;i < n; i++)
+{
+    string[] parts = lines[2].Split(" ");
+    spros[i] = Convert.ToInt32(parts[i]);
+}
+
+int[,] cost = new int[m, n];
+
+for (int i = 0; i < m ; i++)
+{
+    string[]parts = lines[3+i].Split(" ");
+    for (int j = 0; j < n ; j++)
+    {
+        cost[i,j] = Convert.ToInt32(parts[j]);
+    }
+}
+
+int[,] plan = new int[m, n];
+int row = 0;
+int col = 0;
+while (row < m && col < n)
+{
+    int min = Math.Min(zapas[row], spros[col]);
+    plan[row, col] = min;
+    zapas[row] -= min;
+    spros[col] -= min;
+
+    if (zapas[row] == 0) row++;
+    else col++;
+
+}
+
+string result = "План: \n";
+int totalCost = 0;
+
+for (int i = 0;i < m ; i++)
+{
+    for (int j = 0;j < n ; j++)
+    {
+        result += plan[i, j] + " ";
+        totalCost+= plan[i, j]*cost[i,j];
+    }
+    result += "\n";
+}
+
+result += "Итог: "+totalCost;
+Console.WriteLine(result);

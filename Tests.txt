@@ -1,0 +1,14 @@
+Assert.Equal(expected, actual);       // равенство (ожидаемое ПЕРВЫМ!)
+Assert.Equal(3.14, result, 2);        // для double: сравнение с точностью 2 знака
+Assert.NotEqual(0, result);
+Assert.True(x > 0);
+Assert.False(list.Count == 0);
+Assert.Null(obj);
+Assert.NotNull(obj);
+Assert.Contains("Иванов", list);      // элемент есть в коллекции
+Assert.DoesNotContain("Петров", list);
+Assert.Empty(list);
+Assert.Single(list);                  // ровно один элемент
+Assert.InRange(result, 1, 10);        // значение в диапазоне
+Assert.IsType<Student>(obj);          // проверка типа
+Assert.Throws<TException>(() => ...); // исключение
